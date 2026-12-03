@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TCC · Estudo para a banca</title>
+<title>TCC · Autores citados</title>
 <style>
 :root{--bg:#131f24;--card:#1f2c33;--ink:#e8f1f5;--mut:#8aa0ab;--line:#37464f;--pri:#58cc02;--pri-d:#46a302;--pri-l:#1e3a14;--blue:#1cb0f6;--ok:#58cc02;--ok-l:#1e3a14;--bad:#ff4b4b;--bad-l:#41191b;--warn:#ffc800;--warn-l:#3a2a14;--r:16px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -52,8 +52,8 @@ nav button span{display:block;font-size:1.25rem;line-height:1.1}nav button.on{co
 </style>
 <main id="app"></main>
 <nav id="nav" aria-label="Seções"></nav>
+<script src="tcc-autores.js"></script>
 <script src="tcc-questoes.js"></script>
-<script src="tcc-glossario.js"></script>
 <script src="tcc-mapa.js"></script>
 <script src="tcc-banca.js"></script>
 <script>
@@ -62,14 +62,14 @@ var $=function(s){return document.querySelector(s)};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
 function paras(s){return s.split("\n").map(function(p){return "<p style='margin:6px 0'>"+esc(p)+"</p>"}).join("")}
-var KEY="tcc-estudo-v1",S={xp:0,streak:0,last:"",today:{d:"",xp:0},done:{},wrong:[],fc:{},banca:{},goal:50};
+var KEY="tcc-autores-v1",S={xp:0,streak:0,last:"",today:{d:"",xp:0},done:{},wrong:[],fc:{},banca:{},goal:50};
 try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function day(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function yday(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 function touch(){var t=day();if(S.today.d!==t)S.today={d:t,xp:0};if(S.last!==t){S.streak=(S.last===yday())?S.streak+1:1;S.last=t}}
 function addXP(n){touch();S.xp+=n;S.today.xp+=n;save()}
-var TABS=[["home","🏠","Início"],["resumo","📄","Resumo"],["mapa","🗺️","Mapa"],["gloss","📖","Glossário"],["cards","🃏","Cards"],["quiz","🎯","Quiz"],["banca","🎓","Banca"]];
+var TABS=[["home","🏠","Início"],["autores","👥","Autores"],["secoes","📍","Seções"],["mapa","🗺️","Mapa"],["cards","🃏","Cards"],["quiz","🎯","Quiz"],["banca","🎓","Banca"]];
 var tab="home",app=$("#app");
 function nav(){$("#nav").innerHTML=TABS.map(function(t){return "<button data-t='"+t[0]+"' class='"+(tab===t[0]?"on":"")+"' aria-label='"+t[2]+"'><span>"+t[1]+"</span>"+t[2]+"</button>"}).join("");
  $("#nav").onclick=function(e){var b=e.target.closest("button");if(b){go(b.dataset.t)}}}
@@ -81,7 +81,7 @@ R.home=function(){
  touch();var t=S.today.xp,pc=Math.min(100,Math.round(t/S.goal*100));
  var th=Object.keys(THEMES).map(function(k){var tot=QUIZ.filter(function(q){return q[0]==k}).length;var b=S.done[k]||0;return "<div class='card'><div class='row'><div class='grow'><h3>"+THEMES[k]+"</h3><div class='mut'>"+tot+" perguntas · melhor: "+b+"/"+tot+"</div></div><button class='btn' data-l='"+k+"'>Treinar</button></div><div class='bar' style='margin-top:8px'><i style='width:"+Math.round(b/tot*100)+"%'></i></div></div>"}).join("");
  var bd=Object.keys(S.banca).filter(function(k){return S.banca[k]==="ok"}).length;
- app.innerHTML="<h1>Estudo do TCC</h1><p class='mut' style='margin:0 0 12px'>A gestão da inadimplência em uma administradora de benefícios frente às exigências regulatórias da ANS. Todo o conteúdo vem exclusivamente do seu TCC.</p>"+
+ app.innerHTML="<h1>Autores do TCC</h1><p class='mut' style='margin:0 0 12px'>Quem o TCC cita, o que cada autor defende, onde aparece e como foi usado. Todo o conteúdo vem exclusivamente do seu TCC.</p><div class='card'><b>Em resumo</b><p style='margin:6px 0 0'>O referencial se apoia em 12 obras acadêmicas (2008 a 2021) e em fontes institucionais: RN 593, RN 617, página da ANS e Mapa da Serasa. A maior parte das obras constrói o contexto no Cap. 2; só Cândido e Pinto, Jesus et al. e Trettel et al. voltam na discussão (Cap. 4).</p></div>"+
  "<div class='stats'><div class='stat'><b>"+S.xp+"</b><span>XP total</span></div><div class='stat'><b>"+S.streak+"🔥</b><span>dias seguidos</span></div><div class='stat'><b>"+bd+"/"+BANCA.length+"</b><span>perguntas da banca dominadas</span></div></div>"+
  "<div class='card'><div class='row'><b class='grow'>Meta de hoje</b><span class='mut'>"+t+" / "+S.goal+" XP</span></div><div class='bar' style='margin-top:8px'><i style='width:"+pc+"%'></i></div></div>"+
  "<div class='row' style='margin:10px 0'><button class='btn grow' data-go='banca'>🎓 Treinar banca</button><button class='btn sec grow' data-go='cards'>🃏 Flashcards</button></div>"+
@@ -90,12 +90,21 @@ R.home=function(){
  app.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.l)startQuiz(+b.dataset.l);else if(b.dataset.go)go(b.dataset.go);else if(b.dataset.sim)startSim();else if(b.dataset.rev)startRev()}
 };
 
-/* ---------- RESUMO ---------- */
-R.resumo=function(){
+/* ---------- AUTORES ---------- */
+var auTema="Todos",auQ="";
+R.autores=function(){
+ var chips=["Todos"].concat(Object.keys(TEMAS));
+ app.innerHTML="<h1>Autores</h1><input type='search' id='aq' placeholder='Buscar autor ou ideia' value='"+esc(auQ)+"' aria-label='Buscar'><div class='chips'>"+chips.map(function(c){return "<button class='chip"+(c===auTema?" on":"")+"' data-c='"+c+"'>"+esc(c==="Todos"?c:TEMAS[c])+"</button>"}).join("")+"</div><div id='al'></div>";
+ function draw(){var q=auQ.toLowerCase();var l=AUTORES.filter(function(a){return (auTema==="Todos"||a.tema===auTema)&&(!q||(a.cit+" "+a.ideia+" "+a.ref).toLowerCase().indexOf(q)>-1)});
+  $("#al").innerHTML=l.length?l.map(function(a){return "<details><summary>"+esc(a.cit)+"<div style='margin-top:4px;font-weight:400'><span class='tag'>"+esc(TEMAS[a.tema])+"</span> <span class='tag'>"+esc(a.tipo)+"</span></div></summary><div class='in'><p style='margin:6px 0'><b>O que defende:</b> "+esc(a.ideia)+"</p><b>Onde é citado</b><ul class='t'>"+a.onde.map(function(o){return "<li><b>"+esc(o[0])+":</b> "+esc(o[1])+"</li>"}).join("")+"</ul>"+(a.ressalva?"<div class='attn'>"+esc(a.ressalva)+"</div>":"")+"<div class='mut'>Referência: "+esc(a.ref)+"</div></div></details>"}).join(""):"<p class='mut'>Nada encontrado.</p>"}
+ $("#aq").oninput=function(e){auQ=e.target.value;draw()};
+ app.onclick=function(e){var b=e.target.closest("[data-c]");if(b){auTema=b.dataset.c;R.autores()}};draw()
+};
+
+/* ---------- SEÇÕES ---------- */
+R.secoes=function(){
  app.onclick=null;
- app.innerHTML="<h1>Resumo</h1><div class='card'><b>Em 30 segundos</b><p style='margin:6px 0 0'>A RN nº 593/2023 da ANS transformou o cancelamento por inadimplência em uma auditoria documental: além de cobrar, a administradora precisa provar notificação, prazo e canal. O estudo de caso único na Sentinela (nome fictício) mostra maior complexidade operacional, acúmulo compulsório de boletos durante a espera de 60 dias e dependência de sistemas e fornecedores. A efetividade da cobrança regulada depende de integração tecnológica, automação dos pontos de controle e segmentação por risco.</p></div>"+
- "<h2>Por capítulo</h2>"+CHAPTERS.map(function(c,i){return "<details"+(i===0?" open":"")+"><summary>"+esc(c[0])+"</summary><div class='in'><ul class='t'>"+c[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></details>"}).join("")+
- "<h2>Números e datas</h2><div class='fts'>"+FACTS.map(function(f){return "<div class='fact'><b>"+esc(f[0])+"</b><span class='mut'>"+esc(f[1])+"</span></div>"}).join("")+"</div>"
+ app.innerHTML="<h1>Quem é citado onde</h1><p class='mut' style='margin:0 0 8px'>Citações por seção do TCC. Seções não listadas não trazem citações.</p>"+SECOES.map(function(s,i){return "<details"+(i===0?" open":"")+"><summary>"+esc(s[0])+"</summary><div class='in'><ul class='t'>"+s[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></details>"}).join("")
 };
 
 /* ---------- MAPA ---------- */
@@ -105,19 +114,8 @@ R.mapa=function(){
  MAP.map(function(b){return "<details style='--c:"+b.col+"'><summary>"+esc(b.t)+"</summary><div class='in'>"+b.kids.map(function(k){return "<details style='--c:"+b.col+"'><summary>"+esc(k[0])+"</summary><div class='in'><ul class='t'>"+k[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></details>"}).join("")+"</div></details>"}).join("")+"</div>"
 };
 
-/* ---------- GLOSSÁRIO ---------- */
-var glCat="Todos",glQ="";
-R.gloss=function(){
- var cats=["Todos"].concat(Array.from(new Set(GLOSS.map(function(g){return g[1]}))));
- app.innerHTML="<h1>Glossário</h1><input type='search' id='gq' placeholder='Buscar termo ou definição' value='"+esc(glQ)+"' aria-label='Buscar'><div class='chips' id='gc'>"+cats.map(function(c){return "<button class='chip"+(c===glCat?" on":"")+"' data-c='"+c+"'>"+c+"</button>"}).join("")+"</div><div id='gl'></div>";
- function draw(){var q=glQ.toLowerCase();var l=GLOSS.filter(function(g){return (glCat==="Todos"||g[1]===glCat)&&(!q||(g[0]+" "+g[2]).toLowerCase().indexOf(q)>-1)});
-  $("#gl").innerHTML=l.length?l.map(function(g){return "<div class='gl'><b>"+esc(g[0])+"</b> <span class='tag'>"+esc(g[1])+"</span><div>"+esc(g[2])+"</div><div class='mut'>TCC · seção "+esc(g[3])+"</div></div>"}).join(""):"<p class='mut'>Nada encontrado.</p>"}
- $("#gq").oninput=function(e){glQ=e.target.value;draw()};
- app.onclick=function(e){var b=e.target.closest("[data-c]");if(b){glCat=b.dataset.c;R.gloss()}};draw()
-};
-
 /* ---------- FLASHCARDS ---------- */
-var DECK=GLOSS.map(function(g,i){return {id:"g"+i,k:g[1],q:g[0],a:g[2]+" (seção "+g[3]+")"}}).concat(FC_EXTRA.map(function(f,i){return {id:"x"+i,k:"Pergunta",q:f[0],a:f[1]}}));
+var DECK=AUTORES.map(function(a,i){return {id:"a"+i,k:TEMAS[a.tema],q:a.cit+": o que defende e onde é citado?",a:a.ideia+" Citado em: "+a.onde.map(function(o){return o[0]}).join(", ")+"."}}).concat(FC_EXTRA.map(function(f,i){return {id:"x"+i,k:"Panorama",q:f[0],a:f[1]}}));
 var fcCat="Todos",fcCur=null,fcShow=false;
 function fcPick(){var l=DECK.filter(function(c){return fcCat==="Todos"||c.k===fcCat});if(!l.length)return null;
  var w=l.map(function(c){var b=S.fc[c.id]||1;return Math.max(1,4-b)});var tot=w.reduce(function(a,b){return a+b},0),r=Math.random()*tot,i=0;
@@ -184,7 +182,7 @@ function bFiltered(){return BANCA.map(function(b,i){return {b:b,i:i}}).filter(fu
 R.banca=function(){
  var cats=["Todas"].concat(Array.from(new Set(BANCA.map(function(b){return b.c}))));
  var ok=Object.keys(S.banca).filter(function(k){return S.banca[k]==="ok"}).length,rv=Object.keys(S.banca).filter(function(k){return S.banca[k]==="rev"}).length;
- var head="<h1>Banca examinadora</h1><p class='mut' style='margin:0'>Perguntas que um avaliador poderia fazer, com respostas sugeridas feitas só do que está no TCC. Onde o TCC não traz a informação, a resposta diz isso.</p>"+
+ var head="<h1>Banca examinadora</h1><p class='mut' style='margin:0'>Perguntas que um avaliador poderia fazer sobre os autores e as fontes, com respostas sugeridas feitas só do que está no TCC. Onde o TCC não traz a informação, a resposta diz isso.</p>"+
  "<div class='stats' style='margin:10px 0'><div class='stat'><b>"+BANCA.length+"</b><span>perguntas</span></div><div class='stat'><b>"+ok+"</b><span>dominadas</span></div><div class='stat'><b>"+rv+"</b><span>para revisar</span></div></div>"+
  "<div class='chips'><button class='chip"+(bMode==="lista"?" on":"")+"' data-m='lista'>Lista</button><button class='chip"+(bMode==="treino"?" on":"")+"' data-m='treino'>Treino (sorteio)</button><button class='chip"+(bMode==="atencao"?" on":"")+"' data-m='atencao'>⚠ Pontos de atenção</button></div>";
  var body="";
