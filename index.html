@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCC · Estudo para a banca</title>
+<style>
+:root{--bg:#131f24;--card:#1f2c33;--ink:#e8f1f5;--mut:#8aa0ab;--line:#37464f;--pri:#58cc02;--pri-d:#46a302;--pri-l:#1e3a14;--blue:#1cb0f6;--ok:#58cc02;--ok-l:#1e3a14;--bad:#ff4b4b;--bad-l:#41191b;--warn:#ffc800;--warn-l:#3a2a14;--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;padding-bottom:84px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{max-width:720px;margin:0 auto;padding:16px 14px}
+h1{font-size:1.35rem;margin:0 0 4px;color:var(--pri)}h2{font-size:1.1rem;margin:20px 0 8px}h3{font-size:1rem;margin:0 0 4px}
+.mut{color:var(--mut);font-size:.9rem}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin:10px 0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.grow{flex:1;min-width:0}
+.btn{font:inherit;font-weight:800;letter-spacing:.5px;text-transform:uppercase;border:0;border-radius:14px;padding:12px 16px;background:var(--pri);color:#fff;cursor:pointer;border-bottom:4px solid var(--pri-d);min-height:48px}
+.btn:active{transform:translateY(2px);border-bottom-width:2px}
+.btn.sec{background:var(--card);color:var(--blue);border:2px solid var(--line);border-bottom-width:4px}
+.btn.ok{background:var(--ok);border-color:#46a302;color:#fff}.btn.bad{background:var(--bad);border-color:#ea2b2b;color:#fff}
+.btn.full{width:100%}.btn[disabled]{opacity:.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--pri)}.stat span{font-size:.78rem;color:var(--mut)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);border-radius:99px;transition:width .3s}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;cursor:pointer;min-height:36px}
+.chip.on{background:#183a4a;color:var(--ink);border-color:var(--blue)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+input[type=search]{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+summary{padding:12px 14px;font-weight:700;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--mut)}details[open]>summary::after{content:"－"}
+details .in{padding:0 14px 12px}
+ul.t{margin:6px 0 0;padding-left:20px}ul.t li{margin:3px 0}
+.map details{border-left:6px solid var(--c,var(--pri))}.map details details{border-left-width:3px;margin:6px 0}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;background:#183a4a;color:var(--blue)}
+.tag.w{background:var(--warn-l);color:var(--warn)}.tag.l1{background:var(--ok-l);color:var(--ok)}.tag.l3{background:var(--bad-l);color:var(--bad)}.tag.l2{background:var(--warn-l);color:var(--warn)}
+.opt{display:block;width:100%;text-align:left;font:inherit;padding:14px;margin:8px 0;border-radius:14px;border:2px solid var(--line);border-bottom-width:4px;background:var(--card);color:var(--ink);cursor:pointer;min-height:52px}
+.opt.right{border-color:var(--ok);background:var(--ok-l)}.opt.wrong{border-color:var(--bad);background:var(--bad-l)}.opt:hover:not([disabled]){background:#26363e}
+.fb{padding:12px;border-radius:12px;margin:10px 0}.fb.ok{background:var(--ok-l)}.fb.bad{background:var(--bad-l)}
+.fc{min-height:210px;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:22px;cursor:pointer;border:2px solid var(--line);border-radius:20px;background:var(--card)}
+.fc .k{font-size:.75rem;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}.fc .big{font-size:1.2rem;font-weight:700}
+.fts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px}.fact b{color:var(--pri);display:block}
+.attn{border-left:5px solid var(--warn);background:var(--warn-l);border-radius:12px;padding:10px 12px;margin:8px 0}
+.gl{border-bottom:1px solid var(--line);padding:10px 2px}.gl b{color:var(--pri)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(7,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{font:inherit;font-size:.68rem;background:none;border:0;color:var(--mut);padding:8px 2px 7px;cursor:pointer;min-height:56px}
+nav button span{display:block;font-size:1.25rem;line-height:1.1}nav button.on{color:var(--blue);font-weight:700}
+.q{font-size:1.1rem;font-weight:700;margin:10px 0}
+</style>
+<main id="app"></main>
+<nav id="nav" aria-label="Seções"></nav>
+<script src="tcc-questoes.js"></script>
+<script src="tcc-glossario.js"></script>
+<script src="tcc-mapa.js"></script>
+<script src="tcc-banca.js"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function paras(s){return s.split("\n").map(function(p){return "<p style='margin:6px 0'>"+esc(p)+"</p>"}).join("")}
+var KEY="tcc-estudo-v1",S={xp:0,streak:0,last:"",today:{d:"",xp:0},done:{},wrong:[],fc:{},banca:{},goal:50};
+try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o)S[k]=o[k]}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function day(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function yday(){var d=new Date(Date.now()-864e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
+function touch(){var t=day();if(S.today.d!==t)S.today={d:t,xp:0};if(S.last!==t){S.streak=(S.last===yday())?S.streak+1:1;S.last=t}}
+function addXP(n){touch();S.xp+=n;S.today.xp+=n;save()}
+var TABS=[["home","🏠","Início"],["resumo","📄","Resumo"],["mapa","🗺️","Mapa"],["gloss","📖","Glossário"],["cards","🃏","Cards"],["quiz","🎯","Quiz"],["banca","🎓","Banca"]];
+var tab="home",app=$("#app");
+function nav(){$("#nav").innerHTML=TABS.map(function(t){return "<button data-t='"+t[0]+"' class='"+(tab===t[0]?"on":"")+"' aria-label='"+t[2]+"'><span>"+t[1]+"</span>"+t[2]+"</button>"}).join("");
+ $("#nav").onclick=function(e){var b=e.target.closest("button");if(b){go(b.dataset.t)}}}
+function go(t){tab=t;nav();window.scrollTo(0,0);try{history.replaceState(null,"","#"+t)}catch(e){}R[t]()}
+var R={};
+
+/* ---------- INÍCIO ---------- */
+R.home=function(){
+ touch();var t=S.today.xp,pc=Math.min(100,Math.round(t/S.goal*100));
+ var th=Object.keys(THEMES).map(function(k){var tot=QUIZ.filter(function(q){return q[0]==k}).length;var b=S.done[k]||0;return "<div class='card'><div class='row'><div class='grow'><h3>"+THEMES[k]+"</h3><div class='mut'>"+tot+" perguntas · melhor: "+b+"/"+tot+"</div></div><button class='btn' data-l='"+k+"'>Treinar</button></div><div class='bar' style='margin-top:8px'><i style='width:"+Math.round(b/tot*100)+"%'></i></div></div>"}).join("");
+ var bd=Object.keys(S.banca).filter(function(k){return S.banca[k]==="ok"}).length;
+ app.innerHTML="<h1>Estudo do TCC</h1><p class='mut' style='margin:0 0 12px'>A gestão da inadimplência em uma administradora de benefícios frente às exigências regulatórias da ANS. Todo o conteúdo vem exclusivamente do seu TCC.</p>"+
+ "<div class='stats'><div class='stat'><b>"+S.xp+"</b><span>XP total</span></div><div class='stat'><b>"+S.streak+"🔥</b><span>dias seguidos</span></div><div class='stat'><b>"+bd+"/"+BANCA.length+"</b><span>perguntas da banca dominadas</span></div></div>"+
+ "<div class='card'><div class='row'><b class='grow'>Meta de hoje</b><span class='mut'>"+t+" / "+S.goal+" XP</span></div><div class='bar' style='margin-top:8px'><i style='width:"+pc+"%'></i></div></div>"+
+ "<div class='row' style='margin:10px 0'><button class='btn grow' data-go='banca'>🎓 Treinar banca</button><button class='btn sec grow' data-go='cards'>🃏 Flashcards</button></div>"+
+ "<h2>Quiz por tema</h2>"+th+
+ "<div class='row'><button class='btn sec grow' data-sim='1'>Simulado (20)</button><button class='btn sec grow' data-rev='1'>Revisar erros ("+S.wrong.length+")</button></div>";
+ app.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.l)startQuiz(+b.dataset.l);else if(b.dataset.go)go(b.dataset.go);else if(b.dataset.sim)startSim();else if(b.dataset.rev)startRev()}
+};
+
+/* ---------- RESUMO ---------- */
+R.resumo=function(){
+ app.onclick=null;
+ app.innerHTML="<h1>Resumo</h1><div class='card'><b>Em 30 segundos</b><p style='margin:6px 0 0'>A RN nº 593/2023 da ANS transformou o cancelamento por inadimplência em uma auditoria documental: além de cobrar, a administradora precisa provar notificação, prazo e canal. O estudo de caso único na Sentinela (nome fictício) mostra maior complexidade operacional, acúmulo compulsório de boletos durante a espera de 60 dias e dependência de sistemas e fornecedores. A efetividade da cobrança regulada depende de integração tecnológica, automação dos pontos de controle e segmentação por risco.</p></div>"+
+ "<h2>Por capítulo</h2>"+CHAPTERS.map(function(c,i){return "<details"+(i===0?" open":"")+"><summary>"+esc(c[0])+"</summary><div class='in'><ul class='t'>"+c[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></details>"}).join("")+
+ "<h2>Números e datas</h2><div class='fts'>"+FACTS.map(function(f){return "<div class='fact'><b>"+esc(f[0])+"</b><span class='mut'>"+esc(f[1])+"</span></div>"}).join("")+"</div>"
+};
+
+/* ---------- MAPA ---------- */
+R.mapa=function(){
+ app.onclick=function(e){var b=e.target.closest("[data-x]");if(b){var open=b.dataset.x==="1";app.querySelectorAll("details").forEach(function(d){d.open=open})}};
+ app.innerHTML="<h1>Mapa mental</h1><div class='row' style='margin-bottom:6px'><button class='btn sec' data-x='1'>Abrir tudo</button><button class='btn sec' data-x='0'>Fechar tudo</button></div><div class='map'>"+
+ MAP.map(function(b){return "<details style='--c:"+b.col+"'><summary>"+esc(b.t)+"</summary><div class='in'>"+b.kids.map(function(k){return "<details style='--c:"+b.col+"'><summary>"+esc(k[0])+"</summary><div class='in'><ul class='t'>"+k[1].map(function(x){return "<li>"+esc(x)+"</li>"}).join("")+"</ul></div></details>"}).join("")+"</div></details>"}).join("")+"</div>"
+};
+
+/* ---------- GLOSSÁRIO ---------- */
+var glCat="Todos",glQ="";
+R.gloss=function(){
+ var cats=["Todos"].concat(Array.from(new Set(GLOSS.map(function(g){return g[1]}))));
+ app.innerHTML="<h1>Glossário</h1><input type='search' id='gq' placeholder='Buscar termo ou definição' value='"+esc(glQ)+"' aria-label='Buscar'><div class='chips' id='gc'>"+cats.map(function(c){return "<button class='chip"+(c===glCat?" on":"")+"' data-c='"+c+"'>"+c+"</button>"}).join("")+"</div><div id='gl'></div>";
+ function draw(){var q=glQ.toLowerCase();var l=GLOSS.filter(function(g){return (glCat==="Todos"||g[1]===glCat)&&(!q||(g[0]+" "+g[2]).toLowerCase().indexOf(q)>-1)});
+  $("#gl").innerHTML=l.length?l.map(function(g){return "<div class='gl'><b>"+esc(g[0])+"</b> <span class='tag'>"+esc(g[1])+"</span><div>"+esc(g[2])+"</div><div class='mut'>TCC · seção "+esc(g[3])+"</div></div>"}).join(""):"<p class='mut'>Nada encontrado.</p>"}
+ $("#gq").oninput=function(e){glQ=e.target.value;draw()};
+ app.onclick=function(e){var b=e.target.closest("[data-c]");if(b){glCat=b.dataset.c;R.gloss()}};draw()
+};
+
+/* ---------- FLASHCARDS ---------- */
+var DECK=GLOSS.map(function(g,i){return {id:"g"+i,k:g[1],q:g[0],a:g[2]+" (seção "+g[3]+")"}}).concat(FC_EXTRA.map(function(f,i){return {id:"x"+i,k:"Pergunta",q:f[0],a:f[1]}}));
+var fcCat="Todos",fcCur=null,fcShow=false;
+function fcPick(){var l=DECK.filter(function(c){return fcCat==="Todos"||c.k===fcCat});if(!l.length)return null;
+ var w=l.map(function(c){var b=S.fc[c.id]||1;return Math.max(1,4-b)});var tot=w.reduce(function(a,b){return a+b},0),r=Math.random()*tot,i=0;
+ while(i<l.length-1&&r>=w[i]){r-=w[i];i++}if(l[i]===fcCur&&l.length>1)return fcPick();return l[i]}
+R.cards=function(){
+ var cats=["Todos"].concat(Array.from(new Set(DECK.map(function(c){return c.k}))));
+ var cnt=[0,0,0,0];DECK.forEach(function(c){cnt[S.fc[c.id]||1]++});
+ if(!fcCur)fcCur=fcPick();
+ app.innerHTML="<h1>Flashcards</h1><p class='mut' style='margin:0'>Caixa 1 aparece mais, caixa 3 menos. Cartas: "+DECK.length+"</p><div class='chips'>"+cats.map(function(c){return "<button class='chip"+(c===fcCat?" on":"")+"' data-c='"+c+"'>"+c+"</button>"}).join("")+"</div>"+
+ "<div class='stats' style='margin-bottom:10px'><div class='stat'><b>"+cnt[1]+"</b><span>caixa 1</span></div><div class='stat'><b>"+cnt[2]+"</b><span>caixa 2</span></div><div class='stat'><b>"+cnt[3]+"</b><span>caixa 3</span></div></div>"+
+ (fcCur?"<div class='fc' id='fc' role='button' tabindex='0'><div class='k'>"+esc(fcCur.k)+(fcShow?" · resposta":" · toque para virar")+"</div><div class='"+(fcShow?"":"big")+"'>"+esc(fcShow?fcCur.a:fcCur.q)+"</div></div>"+
+ (fcShow?"<div class='row' style='margin-top:12px'><button class='btn bad grow' data-r='0'>Errei</button><button class='btn ok grow' data-r='1'>Acertei</button></div>":"<button class='btn full' style='margin-top:12px' data-flip='1'>Mostrar resposta</button>"):"<p class='mut'>Sem cartas.</p>");
+ app.onclick=function(e){var b=e.target.closest("button,#fc");if(!b)return;
+  if(b.dataset&&b.dataset.c){fcCat=b.dataset.c;fcCur=fcPick();fcShow=false;return R.cards()}
+  if(b.id==="fc"||b.dataset.flip){fcShow=!fcShow;return R.cards()}
+  if(b.dataset.r!==undefined){var ok=b.dataset.r==="1",bx=S.fc[fcCur.id]||1;S.fc[fcCur.id]=ok?Math.min(3,bx+1):1;if(ok)addXP(2);else save();fcCur=fcPick();fcShow=false;R.cards()}}
+};
+
+/* ---------- QUIZ ---------- */
+var Z=null;
+function mk(list,mode,title){Z={list:list,i:0,sc:0,mode:mode,title:title,ans:[],sel:null};qz()}
+function startQuiz(t){var l=shuffle(QUIZ.map(function(q,i){return i}).filter(function(i){return QUIZ[i][0]===t}));tab="quiz";nav();mk(l,"t"+t,THEMES[t])}
+function startSim(){tab="quiz";nav();mk(shuffle(QUIZ.map(function(q,i){return i})).slice(0,20),"sim","Simulado")}
+function startRev(){if(!S.wrong.length){tab="quiz";nav();return R.quiz()}tab="quiz";nav();mk(shuffle(S.wrong.slice()),"rev","Revisar erros")}
+R.quiz=function(){
+ if(Z&&Z.i<Z.list.length)return qz();
+ app.innerHTML="<h1>Quiz</h1><p class='mut'>"+QUIZ.length+" perguntas em 5 temas. Cada acerto vale 10 XP.</p>"+Object.keys(THEMES).map(function(k){var tot=QUIZ.filter(function(q){return q[0]==k}).length;return "<div class='card row'><div class='grow'><h3>"+THEMES[k]+"</h3><span class='mut'>"+tot+" perguntas</span></div><button class='btn' data-l='"+k+"'>Iniciar</button></div>"}).join("")+
+ "<div class='row'><button class='btn sec grow' data-sim='1'>Simulado (20)</button><button class='btn sec grow' data-rev='1'>Revisar erros ("+S.wrong.length+")</button></div>";
+ app.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.l)startQuiz(+b.dataset.l);else if(b.dataset.sim)startSim();else if(b.dataset.rev)startRev()}
+};
+function qz(){
+ if(Z.i>=Z.list.length)return endQ();
+ var idx=Z.list[Z.i],q=QUIZ[idx];
+ if(!Z.opts||Z.optsFor!==Z.i){Z.opts=shuffle([q[2]].concat(q[3]));Z.optsFor=Z.i;Z.sel=null}
+ var sim=Z.mode==="sim",done=Z.sel!==null;
+ app.innerHTML="<div class='row'><button class='btn sec' data-quit='1' aria-label='Sair'>✕</button><div class='grow bar'><i style='width:"+Math.round(Z.i/Z.list.length*100)+"%'></i></div><span class='mut'>"+(Z.i+1)+"/"+Z.list.length+"</span></div>"+
+ "<div class='mut' style='margin-top:12px'>"+esc(THEMES[q[0]])+" · seção "+esc(q[5])+"</div><div class='q'>"+esc(q[1])+"</div>"+
+ Z.opts.map(function(o,i){var c="opt";if(done&&!sim){if(o===q[2])c+=" right";else if(i===Z.sel)c+=" wrong"}else if(done&&sim&&i===Z.sel)c+=" right";return "<button class='"+c+"' data-o='"+i+"'"+(done?" disabled":"")+">"+esc(o)+"</button>"}).join("")+
+ (done&&!sim?"<div class='fb "+(Z.opts[Z.sel]===q[2]?"ok":"bad")+"'><b>"+(Z.opts[Z.sel]===q[2]?"Correto! +10 XP":"Não foi dessa vez.")+"</b><div>"+esc(q[4])+"</div></div>":"")+
+ (done?"<button class='btn full' data-next='1'>"+(Z.i+1>=Z.list.length?"Concluir":"Continuar")+"</button>":"");
+ app.onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.quit){Z=null;return R.quiz()}
+  if(b.dataset.o!==undefined&&Z.sel===null){Z.sel=+b.dataset.o;var ok=Z.opts[Z.sel]===q[2];Z.ans.push([idx,ok]);
+   if(ok){Z.sc++;if(!sim)addXP(10);S.wrong=S.wrong.filter(function(x){return x!==idx})}else if(S.wrong.indexOf(idx)<0)S.wrong.push(idx);save();return qz()}
+  if(b.dataset.next){Z.i++;qz()}}
+}
+function endQ(){
+ var n=Z.list.length,pct=Math.round(Z.sc/n*100);
+ if(Z.mode.charAt(0)==="t"){var k=Z.mode.slice(1);if(Z.sc>(S.done[k]||0))S.done[k]=Z.sc}
+ if(Z.mode==="sim")addXP(Z.sc*10);else{addXP(5)}save();
+ var by={};Z.ans.forEach(function(a){var t=QUIZ[a[0]][0];by[t]=by[t]||[0,0];by[t][1]++;if(a[1])by[t][0]++});
+ var miss=Z.ans.filter(function(a){return !a[1]});
+ app.innerHTML="<h1>"+esc(Z.title)+" concluído</h1><div class='card' style='text-align:center'><div style='font-size:2.4rem;font-weight:800;color:var(--pri)'>"+Z.sc+"/"+n+"</div><div class='mut'>"+pct+"% de acertos</div></div>"+
+ (Z.mode==="sim"?"<h2>Por tema</h2>"+Object.keys(by).map(function(t){return "<div class='gl'><b>"+esc(THEMES[t])+"</b>: "+by[t][0]+"/"+by[t][1]+"</div>"}).join("")+(miss.length?"<h2>Para revisar</h2>"+miss.map(function(a){var q=QUIZ[a[0]];return "<div class='card'><b>"+esc(q[1])+"</b><div style='margin-top:4px'>Correta: "+esc(q[2])+"</div><div class='mut'>"+esc(q[4])+"</div></div>"}).join(""):""):"")+
+ "<div class='row' style='margin-top:12px'><button class='btn grow' data-again='1'>Refazer</button><button class='btn sec grow' data-back='1'>Voltar</button></div>";
+ app.onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.dataset.back){Z=null;go("quiz")}
+  if(b.dataset.again){var m=Z.mode;Z=null;if(m==="sim")startSim();else if(m==="rev")startRev();else startQuiz(+m.slice(1))}}
+}
+
+/* ---------- BANCA ---------- */
+var bCat="Todas",bLvl=0,bTrain=null,bShow=false,bMode="lista";
+var LV=["","Básica","Intermediária","Desafiadora"];
+function bFiltered(){return BANCA.map(function(b,i){return {b:b,i:i}}).filter(function(x){return (bCat==="Todas"||x.b.c===bCat)&&(!bLvl||x.b.n===bLvl)})}
+R.banca=function(){
+ var cats=["Todas"].concat(Array.from(new Set(BANCA.map(function(b){return b.c}))));
+ var ok=Object.keys(S.banca).filter(function(k){return S.banca[k]==="ok"}).length,rv=Object.keys(S.banca).filter(function(k){return S.banca[k]==="rev"}).length;
+ var head="<h1>Banca examinadora</h1><p class='mut' style='margin:0'>Perguntas que um avaliador poderia fazer, com respostas sugeridas feitas só do que está no TCC. Onde o TCC não traz a informação, a resposta diz isso.</p>"+
+ "<div class='stats' style='margin:10px 0'><div class='stat'><b>"+BANCA.length+"</b><span>perguntas</span></div><div class='stat'><b>"+ok+"</b><span>dominadas</span></div><div class='stat'><b>"+rv+"</b><span>para revisar</span></div></div>"+
+ "<div class='chips'><button class='chip"+(bMode==="lista"?" on":"")+"' data-m='lista'>Lista</button><button class='chip"+(bMode==="treino"?" on":"")+"' data-m='treino'>Treino (sorteio)</button><button class='chip"+(bMode==="atencao"?" on":"")+"' data-m='atencao'>⚠ Pontos de atenção</button></div>";
+ var body="";
+ if(bMode==="atencao"){body="<p class='mut'>Pontos do próprio TCC que um avaliador atento pode explorar.</p>"+ATTENTION.map(function(a){return "<div class='attn'><b>"+esc(a[0])+"</b><div>"+esc(a[1])+"</div></div>"}).join("")}
+ else{
+  var f="<div class='chips'>"+cats.map(function(c){return "<button class='chip"+(c===bCat?" on":"")+"' data-c='"+esc(c)+"'>"+esc(c)+"</button>"}).join("")+"</div><div class='chips'>"+["Todos os níveis","Básica","Intermediária","Desafiadora"].map(function(l,i){return "<button class='chip"+(i===bLvl?" on":"")+"' data-v='"+i+"'>"+l+"</button>"}).join("")+"</div>";
+  var L=bFiltered();
+  if(bMode==="lista"){body=f+"<p class='mut'>"+L.length+" perguntas</p>"+L.map(function(x){return card(x,false)}).join("")}
+  else{
+   if(!bTrain||!L.some(function(x){return x.i===bTrain.i}))bTrain=L.length?L[Math.floor(Math.random()*L.length)]:null;
+   body=f+(bTrain?card(bTrain,true)+(bShow?"":"<button class='btn full' data-show='1'>Mostrar resposta</button>")+"<button class='btn sec full' style='margin-top:8px' data-next='1'>Sortear outra</button>":"<p class='mut'>Sem perguntas nesse filtro.</p>")}
+ }
+ app.innerHTML=head+body;
+ app.onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.m){bMode=d.m;bShow=false;return R.banca()}
+  if(d.c!==undefined){bCat=d.c;bTrain=null;return R.banca()}
+  if(d.v!==undefined){bLvl=+d.v;bTrain=null;return R.banca()}
+  if(d.show){bShow=true;return R.banca()}
+  if(d.next){bTrain=null;bShow=false;return R.banca()}
+  if(d.st){S.banca[d.i]=d.st;if(d.st==="ok")addXP(5);else save();var pos=window.scrollY;R.banca();window.scrollTo(0,pos)}}
+};
+function card(x,train){
+ var b=x.b,st=S.banca[x.i],open=train?bShow:false;
+ var tags="<span class='tag'>"+esc(b.c)+"</span> <span class='tag l"+b.n+"'>"+LV[b.n]+"</span>"+(b.w?" <span class='tag w'>⚠ ponto de atenção</span>":"")+(st==="ok"?" <span class='tag l1'>dominada</span>":st==="rev"?" <span class='tag w'>revisar</span>":"");
+ var ans="<div style='margin-top:8px'>"+paras(b.a)+"<div class='mut'>Base no TCC: seção "+esc(b.r)+"</div><div class='row' style='margin-top:10px'><button class='btn bad grow' data-st='rev' data-i='"+x.i+"'>Revisar</button><button class='btn ok grow' data-st='ok' data-i='"+x.i+"'>Dominei</button></div></div>";
+ if(train)return "<div class='card'><div>"+tags+"</div><div class='q'>"+esc(b.q)+"</div>"+(open?ans:"")+"</div>";
+ return "<details><summary>"+esc(b.q)+"<div style='margin-top:4px;font-weight:400'>"+tags+"</div></summary><div class='in'>"+ans+"</div></details>"
+}
+
+var h=(location.hash||"").slice(1);if(R[h])tab=h;
+nav();R[tab]();
+})();
+</script>
+</body>
+</html>
